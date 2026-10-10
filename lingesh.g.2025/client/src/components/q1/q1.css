@@ -1,0 +1,76 @@
+/*
+  Name: Lingesh S/O Ganesh
+  Email: lingesh.g.2025@computing.smu.edu.sg
+*/
+
+.navbarfh {
+    background-color: #1a3c5e;
+    color: white;
+    padding: 0 24px;
+    height: 56px;
+    /* Part A */
+    text-align: left;
+}
+
+.nav-links {
+    padding: 0px;
+    /* Part A */
+    list-style: none;
+    text-align: right;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.hero {
+    background-color: #d6e4f0;
+    padding: 60px 24px;
+    min-height: 200px;
+    /* Part B */
+    display: flex 1fr;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero h1 { 
+    font-size: 2em;  
+    color: #1a3c5e; 
+    /* Part B */
+    padding-bottom: 10px;
+
+}
+.hero p  { 
+    color: #555;
+    /* Part B */
+    padding-bottom: 20px;
+
+}
+
+.layout {
+    /* Part C */
+    margin: 24px;
+    display: flex;
+}
+
+.workshop-cards {
+    gap: 20px;
+    /* Part D */
+}
+
+
+.footer {
+    background-color: #1a3c5e;
+    color: white;
+    padding: 16px 24px;
+    /* Part E */
+    text-align: center;
+
+}
+
+.footer-links {
+    justify-content: center;
+    list-style: none;
+    padding: 0;
+    /* Part E */
+    display: flex;
+}
