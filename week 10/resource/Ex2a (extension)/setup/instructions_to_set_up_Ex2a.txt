@@ -1,0 +1,32 @@
+(1) Create a new Vue project: 
+      pnpm create vue@latest
+        Project name: Ex2
+        Package name: ex2
+        No typescript
+        Features to include these 3 in project: Router (SPA development), Vitest (unit testing), Playwright (End-to-End Testing)
+        Skip all Example code and start with a blank Vue project
+-----------------------------------
+(2) Replace the automatically generated src/App.vue with the one provided
+-----------------------------------
+(3) copy the whole components folder to src. The folder includes these components:
+      MainMenu.vue
+      RatingSelector.vue
+      CourseReview.vue
+-----------------------------------
+(4) Replace the automatically generated router/index.js with the one provided
+-----------------------------------
+(5) In the components/__tests__ folder, make sure you see the following test files: 
+    RatingSelector.spec.js
+    CourseReview.spec.js
+    IntegrationTest.spec.js
+-----------------------------------
+(6) Edit vitest.config.js in the ex2a folder. Replace this statement: 
+      import viteConfig from './vite.config'
+    to:
+      import viteConfig from './vite.config.js'
+-----------------------------------
+To run: 
+(7) In terminal window (in the Ex2a folder):
+      pnpm install
+      pnpm run dev
+    Open a browser to http://localhost:5173 (or whichever port prompted)

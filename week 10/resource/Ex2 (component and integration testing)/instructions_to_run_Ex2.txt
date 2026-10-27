@@ -1,0 +1,49 @@
+Setting up for Ex2: 
+
+(1) Study src/components/StudentName.vue and StudentGrade.vue. Both are child components used by StudentProfile. 
+StudentName takes in the name via props; 
+StudentGrade takes in the score via props and displays the respective grade in either green (A,B,C) or red (F)
+
+(2) Study src/components/StudentProfile.vue. This is the parent component which sends the name & score to StudentName and StudentGrade respectively, which will then display the name and grade.
+
+(3) Take a quick look at src/components/Ex2.vue. This uses StudentProfile and sends over a default name and score. 
+
+(4) Run the Vue app:
+        pnpm run dev
+Take a look at the app in the browser (http://localhost:5173). Click on Ex2. 
+
+(5) Edit the default values for name and score in Ex2.vue and see the refreshed browser with the updated grade
+
+-----------------------
+Component Test for StudentGrade
+
+(1) Study src/components/__tests__/StudentGrade.spec.js. The tests there takes in "score" as props of different values & checks if the displayed grade and color are correct
+
+(2) In a terminal window at the project root (ex2), run the test:
+        pnpm exec vitest run src/components/__tests__/StudentGrade.spec.js
+All test cases should pass.
+
+(3) Edit StudentGrade.spec.js to insert a 6th test. The 6th test should check if red text is used for failing grades. Run the test again to see if your new test works. 
+
+-----------------------
+Component Test for StudentProfile Using Stubs (OPTIONAL)
+
+(1) Study src/components/__tests__/StudentProfile.spec.js. The tests there verify that the StudentProfile component correctly renders the student's name and grade information by passing the appropriate props to its child components.
+
+(2) Run the test:
+    pnpm exec vitest run src/components/__tests__/StudentProfile.spec.js
+All test cases should pass. 
+Stubs are used for StudentName and StudentGrade; the actual interaction between these child components with the parent (StudentProfile) will be tested next.
+
+-----------------------
+Integration Test for All 3 Components
+
+(1) Study src/components/__tests__/IntegrationTest.spec.js. 
+
+(2) Run the test:
+    pnpm exec vitest run src/components/__tests__/IntegrationTest.spec.js
+All test cases should pass. This time round, no stubs are used in place of the child components. You are testing the interaction between StudentProfile and its children components (StudentName and StudentGrade).
+
+(3) Insert 1 more test to check if a student with a score of 45 will display as "F".
+Run all 4 tests again and ensure they all pass.
+

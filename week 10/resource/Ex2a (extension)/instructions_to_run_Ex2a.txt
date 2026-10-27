@@ -1,0 +1,43 @@
+(1) Study src/components/RatingSelector.vue. This is a child component used by CourseReview. RatingSelector emits a rating-selected event to its parent when a button is clicked with the rating as payload.
+
+Run the Vue app:
+    pnpm run dev
+Take a look at RatingSelector using a browser.
+
+-----------------------
+Component Test for RatingSelector
+
+(2) Study src/components/__tests__/RatingSelector.spec.js. 
+Run the test:
+    pnpm exec vitest run src/components/__tests__/RatingSelector.spec.js
+All 3 test cases (1st, 2nd, 5th tests) should pass.
+
+(3) Edit RatingSelector.spec.js to insert the 3rd & 4th tests. 
+The 3rd test should check that a medium rating (e.g. 3) displays the correct feedback message ("Good"). 
+The 4th test should check that a high rating (e.g. 5) displays the correct feedback message ("Excellent!"). 
+Run the tests again to ensure that all 5 tests pass.
+
+-----------------------
+Component Test for CourseReview Using Stubs (OPTIONAL)
+
+(4) Study src/components/CourseReview.vue. This is the parent component which gets notified when RatingSelector emits a rating-selected event. The event handler is the updateRating function. 
+CourseReview then displays "Thank you for your positive feedback" (if rating.value >=4) or "We will work to improve the course" (if rating.value<4)
+
+(5) Study src/components/__tests__/CourseReview.spec.js. 
+Run the test:
+    pnpm exec vitest run src/components/__tests__/CourseReview.spec.js
+All test cases should pass. 
+Stubs are used for RatingSelector; the actual interaction between these 2 components will be tested next.
+
+-----------------------
+Integration Test for Both Components
+
+(6) Study src/components/__tests__/IntegrationTest.spec.js. 
+Run the test:
+    pnpm exec vitest run src/components/__tests__/IntegrationTest.spec.js
+All 3 test cases should pass. This time round, no stubs are used in place of the child component. You are testing the interaction between RatingSelector and CourseReview.
+
+(7) Edit IntegrationTest.spec.js to insert the 3rd & 4th tests.
+The 3rd test should check that the parent correctly handles a medium rating (3) and displays the improvement feedback message ("We will work to improve the course")
+The 4th test should check that the parent correctly handles a low rating (2) and displays the improvement feedback message ("We will work to improve the course")
+Run the tests again to ensure that all 5 tests pass.
