@@ -1,0 +1,15 @@
+Setting up for Ex3a
+
+(1) Use a working version of Ex2 that you have completed earlier. Replace Ex2a.vue with the one given. The given version of Ex2a now includes a form for the user to enter the name and score. 
+
+(2) Host Ex2 to ensure that the whole app works first.
+
+------------------------------------
+
+Ex3a: E2E Testing on a Vue App
+
+(1) A workflow that can be tested will be:
+    - Enter a student's name and score. Click Submit. 
+    - The student's name and the correct letter grade is displayed.
+    Create an E2E test that checks this workflow using what you have learnt.
+

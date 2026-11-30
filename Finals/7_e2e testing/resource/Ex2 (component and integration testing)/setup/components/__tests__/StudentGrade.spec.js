@@ -1,0 +1,81 @@
+/* StudentGrade.spec.js
+ Component tests for StudentGrade.vue.
+ The component receives a numeric score via props &:
+   1. Computes a letter grade (A, B, C, or F)
+   2. Displays the computed grade
+   3. Uses different text colors for passing & failing grades
+*/
+
+import { mount } from '@vue/test-utils'
+import { describe, it, expect } from 'vitest'
+import StudentGrade from '../StudentGrade.vue'
+
+describe('StudentGrade', () => {
+
+    // Verify that a score of 85 is converted to grade A.
+    it('displays grade A when score is 85', () => {
+        const wrapper = mount(StudentGrade, {
+            props: {
+                score: 85
+            }
+        })
+
+        expect(wrapper.text()).toContain('Grade: A')
+    })
+
+    // Verify that a score of 75 is converted to grade B.
+    it('displays grade B when score is 75', () => {
+        const wrapper = mount(StudentGrade, {
+            props: {
+                score: 75
+            }
+        })
+
+        expect(wrapper.text()).toContain('Grade: B')
+    })
+
+    // Verify that a score of 65 is converted to grade C.
+    it('displays grade C when score is 65', () => {
+        const wrapper = mount(StudentGrade, {
+            props: {
+                score: 65
+            }
+        })
+
+        expect(wrapper.text()).toContain('Grade: C')
+    })
+
+    // Verify that a score of 45 is converted to grade F.
+    it('displays grade F when score is 45', () => {
+        const wrapper = mount(StudentGrade, {
+            props: {
+                score: 45
+            }
+        })
+
+        expect(wrapper.text()).toContain('Grade: F')
+    })
+
+    // Verify that passing grades are displayed using green text.
+    it('uses green text for passing grades', () => {
+        const wrapper = mount(StudentGrade, {
+            props: {
+                score: 85
+            }
+        })
+
+        expect(wrapper.attributes('style')).toContain('green')
+    })
+
+    // Verify that failing grades are displayed using red text.
+    it('uses red text for failing grades', () => {
+        const wrapper = mount(StudentGrade, {
+            props: {
+                score: 45
+            }
+        })
+
+        expect(wrapper.attributes('style')).toContain('red')
+    })
+})
+

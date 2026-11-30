@@ -1,0 +1,31 @@
+Here, a "unit test" refers to testing a single function with multiple test cases. 
+
+(1) Place package.json, simplefunction.js and simplefunction.spec.js into the same folder
+
+(2) Open a terminal window and install vitest
+       pnpm add -D vitest
+    (The "-D" flag means install as a development dependency)
+
+(3) Execute the test using only SimpleFunction.spec.js:
+       pnpm vitest SimpleFunction.spec.js
+    
+    This runs Vitest in watch mode. In watch mode, notice that when you edit and save SimpleFunction.spec.js in another window, the test reruns automatically. 
+    Press "q" to quit the test.
+ 
+More samples:
+
+(4) Execute the test using only MoreFunctions.spec.js
+       pnpm vitest MoreFunctions.spec.js
+
+    For this case, the functions to be tested and the tests are in the same spec.js file     
+    Generally we want to place them in separate files. For this special case, we put them in the same js file so that you can read the functions and corresponding tests easily.
+    These examples demonstrate other useful methods besides toBe(), including:
+      toEqual()
+      toHaveLength()
+      toThrow()
+      toBeGreaterThan()
+      toBeTruthy()
+      toBeFalsy()
+      toHaveProperty()
+
+Just running "pnpm vitest" will run all *.spec.js (and *.test.js) files in the same folder. In this case, all the tests in both SimpleFunction.spec.js and MoreFunctions.spec.js.

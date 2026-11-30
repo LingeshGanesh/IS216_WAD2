@@ -1,0 +1,157 @@
+Setting up for Ex3
+
+(1) Install Playwright.
+    in the terminal window:
+        > pnpm create playwright
+
+    Installation options: JavaScript
+                          where to put end-to-end tests: tests
+                          add a GitHub Actions workflow? false
+                          Install Playright browsers? true
+
+    After installation, you will see the following files in your folder:
+        your_folder/
+        │
+        ├── tests/example.spec.js
+        ├── playwright.config.js
+        ├── package.json
+        └── node_modules/ 
+------------------------------------
+
+(2) Verify that Playwright works. 
+    In the terminal window, run: 
+        > pnpm playwright test
+    you should see the 6 tests passing.  
+    To generate the test report: 
+        > pnpm exec playwright show-report
+    Then visit http://localhost:9323 (as prompted) to see the report
+------------------------------------
+
+(3) Open tests/example.spec.js to take a look at the default test that was running. Basically the test visits https://playwright.dev and checks if the page's title has the string "Playwright", and when the "Get Started" button was clicked, if the page that the user got redirected to has the string "Installation" in the title.
+
+    There are only 2 tests:
+    - "has title" (line 4 of example.spec.js)
+    - "get started link" (line 11 of example.spec.js)
+    These tests were done on 3 different browsers: chromium, firefox and webkit (total 6 tests)
+
+    If https://playwright.dev is up, you should see all 6 tests passing. You can disconnect from the Internet, and run the test again to see them fail. 
+------------------------------------
+
+(4) Install Playwright extension for VS code
+    In VS Code, open Extensions (Ctrl+Shift+X). Search for "Playwright Test for VS Code" published by Microsoft and install it. Restart VS Code if necessary.
+    On the left (or right) toolbar of VS code, you'll now see a Testing icon (looks like a laboratory flask). Click on it to open Test Explorer. You may see an error message "No tests have been found in this workspace yet". 
+    In VS Code, open the folder where you installed Playwright, and you should see your default disabled tests in the Test Explorer.  
+    Expand "tests" to see "example.spec.js". Right-click on example.spec.js and select "Go To Test" to see the source file (you used this same test in the previous step) 
+    Click on the "play" icon just beside "example.spec.js" to run the test. 
+    You can see the test results in the "Test Results" tab of the VS Code "Panel". (If you don't see the "Panel", from the VS Code menu bar, click View->Appearance->Panel to open it)
+------------------------------------
+
+(5) Host a simple "web app" for testing
+    Save the following into index.html:
+
+    <!DOCTYPE html>
+    <html>
+    <body>
+    <h1>Login</h1>
+    <input id="username" placeholder="Username">
+    <input id="password" type="password">
+    <button id="login">Login</button>
+    <p id="message"></p>
+    <script>
+    document.getElementById("login").onclick = () => {
+        const user = document.getElementById("username").value;
+        const pass = document.getElementById("password").value;
+        if (user === "admin" && pass === "1234")
+            document.getElementById("message").innerText = "Welcome Admin!";
+        else
+            document.getElementById("message").innerText = "Login Failed";
+    };
+    </script>
+    </body>
+    </html>
+
+    Start a local web server. You can host index.html on Node (or any other local web server). 
+    Alternatively if you don't have a web server running, open terminal, cd to the folder containing index.html, and type:
+        > pnpm dlx http-server
+    This downloads and runs a simple http server on your laptop. ("dlx" is pnpm's command for temporarily downloading and running a package without installing it permanently in your project)
+    View the hosted index.html in a browser to ensure that it's running: http://127.0.0.1:8080 (or whichever port mentioned in the prompt). Try entering "admin" and "1234" for a successful login; also observe the error message when login fails.
+------------------------------------
+
+Ex3: E2E Testing on a Simple Web App
+
+(1) Record user actions and automatically generate Playwright code
+    In the Playwright panel (usually under Test Explorer), click "Record new"
+    A browser opens with a pink page background. In VS Code, you can see a new test.spec.ts file being generated. 
+    In the browser that opened, type in the URL: http://127.0.0.1:8080 and hit ENTER. In the VS Code window, notice that statements are automatically inserted into a default test file (test.spec.ts, test-1.spec.ts etc.) as your actions are "recorded".
+    Type in "admin" and "1234" for the username and password fields and click on Login. The "Welcome Admin!" text should appear.
+    Click on "Welcome Admin!". 
+    Close the browser to stop recording, & observe the test file that has been generated:
+
+    // 1st test for successful login
+    import { test, expect } from '@playwright/test';
+    test('test', async ({ page }) => {
+            await page.goto('http://127.0.0.1:8080/');
+            await page.getByRole('textbox', { name: 'Username' }).click();
+            await page.getByRole('textbox', { name: 'Username' }).fill('admin');    // correct user ID
+            await page.getByRole('textbox', { name: 'Username' }).press('Tab');
+            await page.locator('#password').fill('1234');                           // correct password
+            await page.getByRole('button', { name: 'Login' }).click();
+            // await page.getByText('Welcome Admin!').click();              // to be removed manually
+            await expect(page.getByText('Welcome Admin!')).toBeVisible();   // manually inserted
+    });
+
+
+    Remove unnecessary statements that were recorded.  
+    The last statement simulates a mouse click on the "Welcome Admin!" text. Change that to an assertion instead:
+            await expect(page.getByText('Welcome Admin!')).toBeVisible();
+------------------------------------
+
+(2) Run the recorded test
+    Select the test.spec.ts file you have just generated in Text Explorer. Click on the "play" icon at the right of the file name to run the test. 
+    The test should pass at this point (unless your web server is down). You can see the test results in the "Test Results" tab of  the VS Code "Panel".
+------------------------------------
+
+(3) Record a 2nd Test (for failed login)
+    Click "Record new" again and record the actions to attempt to log in using an invalid user account (e.g. Admin/abcd). 
+    When you click on the Login button, the text "Login Failed" appears instead of "Welcome Admin!".
+    Edit the last statement to assert that the text which appears is "Login Failed":
+
+    // 2nd test for failed login
+    import { test, expect } from '@playwright/test';
+    test('test', async ({ page }) => {
+          await page.goto('http://localhost:8080/');
+          await page.getByRole('textbox', { name: 'Username' }).click();
+          await page.getByRole('textbox', { name: 'Username' }).fill('admin');    // correct user ID
+          await page.getByRole('textbox', { name: 'Username' }).press('Tab');
+          await page.locator('#password').fill('abcd');                           // wrong password
+          await page.getByRole('button', { name: 'Login' }).click();
+          // await page.getByText('Login Failed').click();    // to be removed manually
+          await expect(page.getByText('Login Failed')).toBeVisible(); // manually inserted
+    });
+
+    Run this 2nd test to ensure that it passes. 
+    You can run all the tests cases in your test suite by clicking on the "play" icon for the "tests" folder in Test Explorer instead of an individual test case.
+------------------------------------
+
+(4) Deliberately break a test
+    We want to observe what happens when a test fails. 
+    Choose one of the 2 tests and edit the assertion statement so that the test fails. e.g. we can edit the 1st test so that it fails:
+
+    // 3rd test that should fail. Wrong login, but showing "Welcome Admin"
+    import { test, expect } from '@playwright/test';
+    test('test', async ({ page }) => {
+            await page.goto('http://127.0.0.1:8080/');
+            await page.getByRole('textbox', { name: 'Username' }).click();
+            await page.getByRole('textbox', { name: 'Username' }).fill('peter');   // wrong user ID
+            await page.getByRole('textbox', { name: 'Username' }).press('Tab');
+            await page.locator('#password').fill('1234');                          // correct password
+            await page.getByRole('button', { name: 'Login' }).click();
+            await expect(page.getByText('Welcome Admin!')).toBeVisible();      // this should fail
+    });
+
+
+    Run the test and see the failed test and the error message.
+    (Instead of clicking on the "play" icon, you can click on the "Debug" icon. In debug mode, you can set breakpoints in the test code, "step over" an error when a failure occurs and inspect variables.)
+
+    The objective of this exercise is to see what happens when a test fails. 
+    You should not be deliberately writing tests that fail.
