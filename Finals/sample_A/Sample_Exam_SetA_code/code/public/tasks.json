@@ -1,0 +1,6 @@
+[
+  { "title": "Install Node.js", "done": true },
+  { "title": "Create Vue app", "done": false },
+  { "title": "Run pnpm dev", "done": false },
+  { "title": "Explore Vue devtools", "done": true }
+]

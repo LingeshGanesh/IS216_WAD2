@@ -1,0 +1,21 @@
+{
+    "success": true,
+    "result": {
+        "resource_id": [
+            "10eafb90-11a2-4fbd-b7a7-ac15a42d60b6"
+        ],
+        "limit": 1,
+        "total": "4",
+        "records": [
+            {
+                "end_of_month": "2020-09",
+                "preliminary": "0",
+                "eur_sgd": "1.6059",
+                "gbp_sgd": "1.7576",
+                "usd_sgd": "1.3692",
+                "aud_sgd": "0.9739",
+                "timestamp": "1601901516"
+            }
+        ]
+    }
+}
