@@ -7,10 +7,9 @@
     <body>
 
         <!--- This is the side menu bar -->
-        <div>
+        <div class="sidebar">
             
             <a href="#about">About</a> <br/>
-            
             <a href="#benefits">Benefits</a> <br/>
             <a href="#healthy">Healthy List</a> <br/>
         </div>
@@ -21,8 +20,8 @@
 
             <h1 id="about"> All About Fruit </h1>
 
-            <p > 
-                <img src="fruit-pic.jpg" heigth="300" width="300" style="padding:10;float:left;margin-right:20px"> 
+            <p id="para1"> 
+                <img src="fruit-pic.jpg" heigth="200" width="200" style="padding:10;float:left;margin-right:20px"> 
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec eu lorem vel arcu hendrerit tincidunt sit amet 
                 eu libero. Etiam finibus pharetra enim vel faucibus. Nulla velit urna, molestie at pellentesque quis, pellentesque 
                 non erat. Cras maximus quam id nisl vehicula sagittis. Suspendisse ut semper urna, id malesuada tellus. Nullam 
@@ -38,8 +37,8 @@
             <h2 id="benefits"> Benefits of Fruit </h2>
         
         
-            <p> 
-                <img src="apple.jpg" > 
+            <p id="para2"> 
+                <img src="apple.jpg" height="100" width="100" style="padding:10;float:right;margin-left:30px"> 
                 Pellentesque nec dui pulvinar, aliquam est sed, luctus elit. Proin vitae rhoncus ligula. Fusce ultrices, tortor ac auctor congue, 
                 elit lectus cursus eros, a maximus lacus leo in libero. Suspendisse magna sapien, suscipit eget ante eu, efficitur laoreet magna. 
                 Fusce faucibus, ligula ac ullamcorper feugiat, lorem nibh bibendum erat, non efficitur mi diam congue risus. Maecenas tristique 
@@ -66,7 +65,7 @@
             <h2 id="healthy"> 
                  Healthiest Fruits on Planet</h2>
                 
-                <ol> 
+                <ol id="fruitsList"> 
                     <li>Grapefruit</li> 
                     <li>Pineapple</li>
                     <li>Avocado</li>
@@ -82,3 +81,41 @@
             </div>
     </body>
 </html>
+
+<style>
+    body {
+        display: grid;
+        grid-template-columns: 170px 1fr;
+        gap: 20px;
+    }
+    .sidebar {
+        background-color: black;
+        padding: 20px;
+        display: inline-flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+    .sidebar a {
+        font-size: 20px;
+        text-decoration: none;
+        color: grey;
+    }
+    #about, #benefits, #healthy {
+        color: goldenrod;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+    }
+    #para1 {
+        border: 1px solid limegreen;
+        border-radius: 5px;
+        padding: 10px;
+    }
+    #para2 {
+        border: 1px solid purple;
+        padding: 10px;
+        padding-bottom: 10px;
+    }
+    #fruitsList {
+        background-color: rgb(189, 230, 189);
+    }
+
+</style>
